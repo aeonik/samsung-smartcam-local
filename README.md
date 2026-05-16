@@ -32,17 +32,33 @@ which commands work or fail.
 
 ## Install
 
+From PyPI:
+
+```bash
+python3 -m pip install smartcam-local
+```
+
 From a checkout:
 
 ```bash
 python3 -m pip install -e .
 ```
 
-Once packaged, the intended install command is:
+## Release
 
-```bash
-python3 -m pip install smartcam-local
-```
+Releases publish to PyPI through GitHub Actions and PyPI Trusted Publishing.
+
+1. Update `version` in `pyproject.toml`.
+2. Commit the version change.
+3. Push a matching tag:
+
+   ```bash
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+
+The `publish` workflow builds the source distribution and wheel, checks package
+metadata, then publishes to PyPI from the protected `pypi` environment.
 
 ## CLI Quick Start
 
